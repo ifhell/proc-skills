@@ -91,11 +91,11 @@ proc-skills/
 
 | 目录 | 上游 | 快照 |
 |---|---|---|
-| `workflow/` | mattpocock-skills | `4ae2317`（2026-11-04 同步） |
+| `workflow/` | mattpocock-skills | `fe3b143`（2026-12-03 同步） |
 | `core/` | andrej-karpathy-skills | `2c60614` |
-| `vendor/agent-skills/` | addyosmani/agent-skills | `301b02b`（2026-11-01） |
+| `vendor/agent-skills/` | addyosmani/agent-skills | `57d90c8`（2026-12-03） |
 | `vendor/superpowers/` | obra/superpowers | `22f0b46`（2026-11-03） |
-| `vendor/ecc/` | affaan-m/ECC | `b38be6a7`（2026-10-29） |
+| `vendor/ecc/` | affaan-m/ECC | `4adeee67`（2026-12-03） |
 | `vendor/anthropics-skills/` | anthropics/skills | `ca45fc4`（2026-10-28） |
 
 相对 2026-09-18 的上一版：
@@ -103,16 +103,46 @@ proc-skills/
 - mattpocock 新增 `implement-spec`、`pr`、`retro`，移除 `resolving-merge-conflicts`，`domain-modeling/CONTEXT-FORMAT.md` 更名为 `GLOSSARY-FORMAT.md`
 - 外部精选从 31 个合并为 14 个（17 个并入吸收方，见上表）；`skills/` 中的外部技能包含 `vendor/README.md` 记录的引用重映射与合并产物
 
+相对 2026-11-04 的上一版（2026-12-03 同步，未新增或删除技能）：
+
+- mattpocock：`implement` 改为先提交再 review；`to-tickets` 的 Parent 段改为可选；ADR/术语表模板补充「决策演进」与术语互引规则；`wayfinder` 的 GitHub frontier query 改用 `sub_issues` API
+- agent-skills：CI action 升到 v6；`git worktree add -b` 修正；OWASP 编号更新到 2025；SSRF 示例降级为「不完整示例」；floor-guard 报告改为 `file:line` 且不再回显敏感行；吸收方的 `source-driven` / `context-engineering` / `observability` 同步更新
+- ECC：`accessibility` 补 iOS 17 公告示例；`database-migrations` 大段更正（锁与 rewrite 区分、分批回填、双写排空）并新增 2 个自校验 SQL 示例
+- 新增共享 reference：上游把检查清单收进各技能的 `references/shared/`，已同步到 `git-workflow-and-versioning`、`handoff`、`performance-optimization`、`security-and-hardening`、`shipping-and-launch`；原先指向仓库根的 `../../references/*.md` 断链已一并修好
+
 ## 在 OpenCode / ZCode 中使用
 
-两边都只认 `<skills-dir>/<skill-name>/SKILL.md` 这种单层结构，`name` 必须与目录名一致（已校验全部匹配）。任选一种方式接入：
+两边都只认 `<skills-dir>/<skill-name>/SKILL.md` 这种单层结构，`name` 必须与目录名一致（已校验全部匹配）。
 
-- **OpenCode（项目级）**：`mkdir -p .opencode && cp -r /path/to/proc-skills/skills .opencode/skills`
-  - 或全局：复制到 `~/.config/opencode/skills/`
-  - 也兼容 `.claude/skills/`、`.agents/skills/` 路径
-- **ZCode（用户级）**：`mkdir -p ~/.zcode/skills && cp -r /path/to/proc-skills/skills/* ~/.zcode/skills/`，然后在 设置 → 技能 中刷新确认
-- 只同步 proc-skills 时，记得清理目标目录里已不存在的旧技能（例如 `resolving-merge-conflicts`，以及本轮合并掉的 17 个：见合并记录）
-- 按需删减：不需要的技能直接删掉对应目录即可，互不依赖（例外：`ask-matt` 是路由；`implement-spec` 调用 `tdd`/`code-review`；`retro` 调用 `writing-for-agents`；vendor 技能的引用重映射见 `vendor/README.md`）
+### OpenCode（推荐：全局显式技能源）
+
+在 `~/.config/opencode/opencode.json` 的顶层加一条 `skills`，直接指向本仓库的 `skills/`：
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": [
+    "E:/Development/projects/skills/proc-skills/skills"
+  ]
+}
+```
+
+- 对所有项目、所有会话生效；修改本仓库后立即生效，**不需要复制副本**。
+- 相对路径按当前工作目录解析；跨盘或跨项目请用绝对路径（正斜杠或转义反斜杠）。
+- 显式 `skills` 条目优先级最高，同名技能会覆盖项目 `.opencode/skills` 里的旧副本。
+- 备选：复制到全局 `~/.config/opencode/skills/`，或项目级 `.opencode/skills/`；两者都会产生副本，需要自行保持同步。
+- 也兼容全局 `~/.claude/skills/`、`~/.agents/skills/` 与项目级 `.claude/skills/`、`.agents/skills/`。
+- 注意：`~/.zcode/skills` **不是** OpenCode 的扫描路径，放那里 OpenCode 看不到。
+
+### ZCode（用户级）
+
+`mkdir -p ~/.zcode/skills && cp -r /path/to/proc-skills/skills/* ~/.zcode/skills/`，然后在 设置 → 技能 中刷新确认。
+
+### 通用
+
+- 只同步 proc-skills 时，记得清理目标目录里已不存在的旧技能（例如 `resolving-merge-conflicts`，以及本轮合并掉的 17 个：见合并记录）。
+- 带 `disable-model-invocation: true` 的 16 个流程入口（`ask-matt`、`to-spec`、`implement-spec` 等）不会出现在模型的自动技能列表里，但仍已注册，可用 `@<skill-id>` 显式加载；要恢复自动触发，删掉该字段或设为 `metadata.opencode/autoinvoke: true`。
+- 按需删减：不需要的技能直接删掉对应目录即可，互不依赖（例外：`ask-matt` 是路由；`implement-spec` 调用 `tdd`/`code-review`；`retro` 调用 `writing-for-agents`；vendor 技能的引用重映射见 `vendor/README.md`）。
 
 ## 使用方式
 

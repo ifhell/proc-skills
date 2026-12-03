@@ -151,8 +151,23 @@ For parallel AI agent work, use git worktrees to run multiple branches simultane
 The full workflow — when to reach for worktrees vs. stashing, setup, running tests inside a worktree, merging back, and cleanup (including the `-C` pitfalls and stale-branch traps) — is in [`worktrees.md`](worktrees.md). Basic shape:
 
 ```bash
-git worktree add ../project-feature-a feature/task-creation
+# Create worktrees on new feature branches
+git worktree add -b feature/task-creation ../project-feature-a
+git worktree add -b feature/user-settings ../project-feature-b
+
 # ... work, test, commit in ../project-feature-a ...
+
+# For an existing branch, pass the path first:
+# git worktree add ../project-feature-a feature/task-creation
+
+# Each worktree is a separate directory with its own branch
+# Agents can work in parallel without interfering
+ls ../
+  project/              ← main branch
+  project-feature-a/    ← task-creation branch
+  project-feature-b/    ← user-settings branch
+
+# When done, merge and clean up
 git worktree remove ../project-feature-a
 ```
 
@@ -199,6 +214,8 @@ POTENTIAL CONCERNS:
 This pattern catches wrong assumptions early and gives reviewers a clear map of the change. The "DIDN'T TOUCH" section is especially important — it shows you exercised scope discipline and didn't go on an unsolicited renovation.
 
 ## Pre-Commit Hygiene
+
+For machine-consumed status, diff, and history output, use the stable Git formats and safety boundary in `references/shared/agent-first-clis.md`.
 
 Before every commit:
 

@@ -6,9 +6,9 @@
 
 | 目录 | 上游仓库 | 本快照 commit | 许可 |
 |---|---|---|---|
-| `agent-skills/` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | `301b02b`（2026-11-01） | MIT |
+| `agent-skills/` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | `57d90c8`（2026-12-03） | MIT |
 | `superpowers/` | [obra/superpowers](https://github.com/obra/superpowers) | `22f0b46`（2026-11-03） | MIT |
-| `ecc/` | [affaan-m/ECC](https://github.com/affaan-m/ECC) | `b38be6a7`（2026-10-29） | MIT |
+| `ecc/` | [affaan-m/ECC](https://github.com/affaan-m/ECC) | `4adeee67`（2026-12-03） | MIT |
 | `anthropics-skills/` | [anthropics/skills](https://github.com/anthropics/skills) | `ca45fc4`（2026-10-28） | **专有**（见各技能 `LICENSE.txt`，仅本机使用，勿分发） |
 
 ## 收录清单（14 个）
@@ -117,6 +117,8 @@
 
 ## 更新方式
 
-1. 从上游仓库重新复制所选技能到对应目录（保持目录名 = frontmatter `name`）。**注意**：吸收方目录里的 reference 文件与 SKILL.md 改动是本地维护的，重新复制上游时不要覆盖它们；被吸收技能已不在 vendor 中，无需同步。
+1. 从上游仓库重新复制所选技能到对应目录（保持目录名 = frontmatter `name`）。**注意**：吸收方目录里的 reference 文件与 SKILL.md 改动是本地维护的，重新复制上游时不要覆盖它们；被吸收技能已不在 vendor 中，无需同步。若上游改动落在这些本地改动的重叠处，按 hunk 合并而不是整文件覆盖（2026-12-03 同步即如此处理）。
 2. 按上表重新应用引用重映射（或先复制后跑一次替换）。
-3. 重新拍平到 `proc-skills/skills/`（core + workflow + vendor），并更新本文件的 commit 记录。
+3. 上游 `references/shared/*.md`（agent-first-clis、definition-of-done、security/performance/accessibility/observability-checklist）已复制到**每个引用它的技能目录**下，原先指向仓库根的 `../../references/*.md` 已改为 `references/shared/*.md`。新增/更新时一并同步，不要只在仓库根放一份。
+4. 被吸收技能的示例文件也要随 reference 一起复制：`deprecation-and-migration/examples/postgres-{add-column,column-rename}.sql` 来自 ECC 的 `database-migrations/examples/`。
+5. 重新拍平到 `proc-skills/skills/`（core + workflow + vendor），并更新本文件的 commit 记录。

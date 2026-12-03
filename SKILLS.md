@@ -226,13 +226,13 @@
 
 - **能力**：Git 全流程纪律：trunk-based、原子提交、提交信息、分支命名、worktree 并行、分支收尾（merge/rebase/PR/丢弃）、save point、提交前卫生、生成文件、用 Git 调试（bisect/blame/log）、语义化版本与 changelog。
 - **何时用**：任何代码改动；要拆提交、写提交信息/changelog、开 PR、并行开多个工作流、收尾一个分支。
-- **怎么用**：自动触发。展开参考：`worktrees.md`（worktree 完整操作与陷阱）、`finishing.md`（收尾决策菜单与步骤）。
+- **怎么用**：自动触发。展开参考：`worktrees.md`（worktree 完整操作与陷阱）、`finishing.md`（收尾决策菜单与步骤）、`references/shared/agent-first-clis.md`（机器可读的 status/diff/log 输出与安全边界）。
 
 ### `shipping-and-launch`
 
 - **能力**：发布工程：上线前检查清单（质量/安全/性能/无障碍/基础设施/文档）、feature flag 策略、灰度序列与决策阈值、监控与可观测性、错误预算发布门、回滚方案。
 - **何时用**：首次上生产、重大变更、带风险的部署；要检查"上线前还差什么"；要设计灰度/回滚。
-- **怎么用**：自动触发。参考：`production-audit.md`（基于本地证据的生产就绪审计与评分）、`observability.md`（日志/指标/追踪/告警与仪表盘）。
+- **怎么用**：自动触发。参考：`production-audit.md`（基于本地证据的生产就绪审计与评分）、`observability.md`（日志/指标/追踪/告警与仪表盘）；上线前清单在 `references/shared/`（`definition-of-done`、`security-checklist`、`performance-checklist`、`accessibility-checklist`、`observability-checklist`）。
 
 ### `ci-cd-and-automation`
 
@@ -250,19 +250,19 @@
 
 - **能力**：安全加固：先做威胁建模，再按三层边界（不可信输入 / 信任边界 / 特权操作）落实控制；覆盖 OWASP Top Ten、会话与 Cookie、依赖审计与供应链、隐私合规（GDPR/CCPA）。
 - **何时用**：处理用户输入、认证、数据存储、第三方集成；审计登录流程；排查依赖漏洞；涉及个人数据。
-- **怎么用**：自动触发。展开参考：`references/hardening-patterns.md`。
+- **怎么用**：自动触发。展开参考：`references/hardening-patterns.md`、`references/shared/security-checklist.md`（含 OWASP 2025 速查表与依赖审计矩阵）。
 
 ### `performance-optimization`
 
 - **能力**：性能优化工作流：Measure → Identify → Fix → Verify → Guard；外部指标（CWV：LCP/INP/CLS）与合成指标双轨；前后端、查询、数据库（N+1）、包体；性能预算与 CI 门禁。
 - **何时用**：有性能要求、怀疑回归、CWV 或加载时间要改善、发现 N+1、profiling 指出瓶颈、要立性能基线。
-- **怎么用**：自动触发。参考：`benchmark.md`（基线采集与 before/after 格式）、`references/optimization-patterns.md`。
+- **怎么用**：自动触发。参考：`benchmark.md`（基线采集与 before/after 格式）、`references/optimization-patterns.md`、`references/shared/performance-checklist.md`（基线命令、TTFB 诊断、缓存读写策略）。
 
 ### `deprecation-and-migration`
 
 - **能力**：弃用与迁移：弃用决策（维护 vs 日落）、强制 vs 建议式弃用、迁移流程（建替代 → 公告文档 → 增量迁移 → 移除）、strangler/adapter/feature flag 模式、expand–contract 数据库迁移、僵尸代码治理。
 - **何时用**：下线旧系统/API/功能；把用户迁到新实现；生产库改 schema（改名列、删列）不能停机。
-- **怎么用**：自动触发。库迁移的工具级手册在 `database-migrations.md`（Prisma/Drizzle/Kysely/Django/golang-migrate、并发索引、分批回填、可回滚 down 路径）。
+- **怎么用**：自动触发。库迁移的工具级手册在 `database-migrations.md`（Prisma/Drizzle/Kysely/Django/golang-migrate、并发索引、分批回填、可回滚 down 路径）；`examples/` 下有可自校验的 PostgreSQL 加列与改名回放脚本。
 
 ---
 
@@ -408,5 +408,6 @@ doc-coauthoring（流程）→ article-writing.md（长文语气与结构）
 
 - 技能目录名必须等于 frontmatter `name`，且每个目录必须有 `SKILL.md` 与 `description`。
 - 新增/修改技能后，`skills/` 需与 `core/` + `workflow/` + `vendor/` 重新拍平（逐文件一致）。
+- `references/shared/*.md` 是按引用它的技能各放一份（不是仓库根一份）；同步上游时按 hunk 合并，别覆盖吸收方目录里本地维护的 reference 与 description。
 - 修改被合并技能时，改吸收方目录下的 reference 文件，不要试图恢复已删除的被吸收技能目录。
 - 本手册的「能力 / 何时用」以各技能 description 与正文为准；两者冲突时以技能正文为准，并顺手修 description。

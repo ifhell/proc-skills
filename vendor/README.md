@@ -9,7 +9,7 @@
 | `agent-skills/` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | `57d90c8`（2026-12-03） | MIT |
 | `superpowers/` | [obra/superpowers](https://github.com/obra/superpowers) | `22f0b46`（2026-11-03） | MIT |
 | `ecc/` | [affaan-m/ECC](https://github.com/affaan-m/ECC) | `4adeee67`（2026-12-03） | MIT |
-| `anthropics-skills/` | [anthropics/skills](https://github.com/anthropics/skills) | `ca45fc4`（2026-10-28） | **专有**（见各技能 `LICENSE.txt`，仅本机使用，勿分发） |
+| `anthropics-skills/` | [anthropics/skills](https://github.com/anthropics/skills) | `c82f95b`（2026-12-08，收录的 2 个技能自 `ca45fc4` 起无变化） | **专有**（见各技能 `LICENSE.txt`，仅本机使用，勿分发） |
 
 ## 收录清单（14 个）
 
